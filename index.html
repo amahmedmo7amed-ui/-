@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نظام حضور الطلاب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#12062b;--paper:#fff;--gold:#ffd23f;--green:#00d68f;--coral:#ff4d6d;--mist:#cdb9ff;--pink:#ff2e93;--violet:#7b2ff7;--cyan:#00e5ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Alexandria,"Segoe UI",Tahoma,sans-serif;color:var(--paper);min-height:100vh;background:var(--ink);overflow-x:hidden;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:-30%;z-index:-2;background:
+ radial-gradient(35% 40% at 78% 22%,#ff2e93aa,transparent 70%),
+ radial-gradient(38% 42% at 18% 78%,#00e5ff77,transparent 70%),
+ radial-gradient(40% 40% at 30% 20%,#7b2ff7cc,transparent 70%),
+ radial-gradient(28% 32% at 75% 80%,#ff8a0066,transparent 70%);animation:drift 12s ease-in-out infinite alternate}
+@keyframes drift{50%{transform:translate3d(-7%,5%,0) rotate(14deg) scale(1.1)}100%{transform:translate3d(6%,-5%,0) rotate(-12deg)}}
+#sky{position:fixed;inset:0;z-index:-1;pointer-events:none}
+h1 span{background:linear-gradient(90deg,#fff,var(--cyan),var(--pink),var(--gold),#fff);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-300% 0}}
+h1 em{font-style:normal;display:inline-block;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(-12deg)}}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.desk::before{content:"";position:absolute;inset:-2px;border-radius:30px;padding:3px;pointer-events:none;background:conic-gradient(from var(--a),var(--cyan),var(--violet),var(--pink),var(--gold),var(--cyan));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 4s linear infinite}
+@keyframes spin{to{--a:360deg}}
+.field{position:relative;border-radius:16px;overflow:hidden}
+.field::after{content:"";position:absolute;top:0;bottom:0;width:30%;left:-35%;background:linear-gradient(90deg,transparent,#00e5ff44,transparent);pointer-events:none;animation:scan 2.4s ease-in-out infinite}
+@keyframes scan{to{left:110%}}
+.field.checking::after{animation-duration:.6s}
+.auto{display:flex;align-items:center;gap:10px;margin:16px 0 0;font-weight:400;font-size:14px;cursor:pointer}
+.auto input{appearance:none;width:48px;height:26px;border-radius:20px;background:#ffffff2b;position:relative;cursor:pointer;transition:.25s}
+.auto input::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:3px;right:3px;transition:.25s}
+.auto input:checked{background:linear-gradient(90deg,var(--cyan),var(--green))}
+.auto input:checked::after{right:25px}
+.auto input:focus-visible{outline:3px solid #fff}
+#win{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;text-align:center;padding:20px;background:#12062bcc;backdrop-filter:blur(8px);opacity:0;visibility:hidden;pointer-events:none;transition:.3s}
+#win.go{opacity:1;visibility:visible}
+#win svg{width:170px;height:170px;fill:none;stroke:var(--green);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 18px var(--green))}
+#win.go circle{stroke-dasharray:302;animation:draw302 .5s ease-out both}
+#win.go path{stroke-dasharray:90;animation:draw90 .4s .35s ease-out both}
+@keyframes draw302{from{stroke-dashoffset:302}}
+@keyframes draw90{from{stroke-dashoffset:90}}
+#win b{font-size:clamp(28px,5vw,54px);font-weight:800;margin-top:18px}
+#win span{color:var(--mist);font-size:20px;margin-top:8px}
+#win.go b{animation:rise .5s .2s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes rise{from{transform:translateY(40px) scale(.7);opacity:0}}
+.ripple{position:fixed;z-index:21;left:50%;top:50%;width:200px;height:200px;margin:-100px;border-radius:50%;border:4px solid var(--cyan);pointer-events:none;animation:ripple 1s ease-out forwards}
+@keyframes ripple{to{transform:scale(7);opacity:0}}
+#fx{position:fixed;inset:0;z-index:22;pointer-events:none}
+.desk{animation:inR .8s cubic-bezier(.2,1.2,.4,1) both}
+.card{animation:inL .8s .12s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes inR{from{opacity:0;translate:80px 0}}
+@keyframes inL{from{opacity:0;translate:-80px 0}}
+.lectures div{animation:zoom .4s backwards cubic-bezier(.2,1.6,.4,1);animation-delay:calc(var(--i)*35ms + .35s)}
+.slots .slot{animation:zoom .45s backwards cubic-bezier(.2,1.6,.4,1);animation-delay:calc(var(--i)*45ms)}
+@keyframes zoom{from{transform:scale(0)}}
+.slot.yes{box-shadow:0 0 18px #00d68f99}
+header,footer,main{width:min(1180px,100% - 32px);margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;padding:30px 0 22px}
+h1{font-size:clamp(26px,4vw,44px);font-weight:800;line-height:1.4}
+header p{color:var(--mist);font-weight:300}
+#clock{text-align:left;color:var(--mist);font-size:14px;line-height:1.8}
+#clock b{display:block;color:#fff;font-size:26px;direction:ltr}
+main{display:grid;grid-template-columns:1fr 1.08fr;gap:26px;align-items:stretch;flex:1;align-content:start}
+.desk{position:relative;background:#1c0a3f99;border:1px solid #ffffff26;border-radius:28px;padding:28px;backdrop-filter:blur(18px)}
+label,legend{display:block;font-weight:600;margin-bottom:12px}
+#nid{width:100%;font:600 clamp(20px,2.6vw,28px) Alexandria,Consolas,monospace;letter-spacing:.12em;text-align:center;direction:ltr;color:#fff;background:#0d0322b3;border:2px solid #ffffff2e;border-radius:16px;padding:16px;outline:0;transition:.2s}
+#nid:placeholder-shown{direction:rtl}
+#nid::placeholder{color:#a58fe0;letter-spacing:0;font-size:16px;font-weight:300;direction:rtl}
+#nid:focus{border-color:var(--cyan);box-shadow:0 0 28px #00e5ff77}
+fieldset{border:0;margin:26px 0}
+.lectures{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.lectures input{position:absolute;opacity:0}
+.lectures label{margin:0;text-align:center;padding:11px 0;border-radius:12px;background:#ffffff10;border:1px solid #ffffff1f;cursor:pointer;transition:.15s}
+.lectures label:hover{background:#ffffff26}
+.lectures input:checked+label{background:linear-gradient(135deg,var(--pink),var(--violet));border-color:#fff;color:#fff;font-weight:800;transform:scale(1.08);box-shadow:0 0 24px #ff2e93aa}
+.lectures input:focus-visible+label{outline:3px solid #fff;outline-offset:2px}
+.actions{display:flex;gap:12px}
+button{font:600 16px Alexandria,"Segoe UI",sans-serif;border:0;border-radius:16px;padding:17px 22px;cursor:pointer;transition:.15s}
+button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+button:active{transform:translateY(1px)}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button:disabled{opacity:.6;cursor:wait}
+#mark{flex:1.6;background:linear-gradient(110deg,var(--pink),var(--violet),var(--cyan),var(--pink));background-size:300% 100%;color:#fff;box-shadow:0 12px 34px #ff2e9366;animation:shine 5s linear infinite}
+#show{flex:1;background:#ffffff17;color:#fff;border:1px solid #ffffff33}
+#msg{margin-top:18px;min-height:56px;padding:15px 18px;border-radius:14px;font-weight:600;line-height:1.7;visibility:hidden}
+#msg.ok,#msg.warn,#msg.bad{visibility:visible;animation:pop .35s}
+#msg.ok{background:#00d68f33;border:1px solid var(--green)}
+#msg.warn{background:#ffd23f2b;border:1px solid var(--gold)}
+#msg.bad{background:#ff4d6d33;border:1px solid var(--coral)}
+.bad-shake{animation:shake .4s}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+@keyframes shake{25%{transform:translateX(9px)}50%{transform:translateX(-7px)}75%{transform:translateX(4px)}}
+.card{transition:transform .15s ease-out;background:linear-gradient(160deg,#fff,#f3ecff);color:var(--ink);border-radius:28px;padding:28px;box-shadow:0 30px 70px #0008;display:flex;flex-direction:column;gap:22px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:18px}
+#name{font-size:clamp(20px,2.4vw,28px);font-weight:800;line-height:1.6;overflow-wrap:anywhere}
+#sid{color:#6d5a99;direction:ltr;text-align:right;letter-spacing:.08em;min-height:1.5em}
+.ring{flex:none;width:128px;height:128px;position:relative}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:12}
+#arc{stroke:url(#grad);stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:327;transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font-size:34px;font-weight:800;line-height:1}
+.ring span{font-size:12px;color:#6d5a99}
+.slots{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.slot{aspect-ratio:1;max-height:92px;width:100%;border-radius:50%;border:2px dashed #cfc0f0;display:grid;place-content:center;text-align:center;color:#9c87c9;font-weight:600;font-size:18px;justify-self:center;max-width:92px}
+.slot small{display:block;font-size:10px;font-weight:400;min-height:15px}
+.slot.yes{border:0;background:var(--green);color:#fff;box-shadow:inset 0 0 0 4px var(--green),inset 0 0 0 6px #ffffffaa;transform:rotate(-8deg)}
+.slot.no{border:2px solid #ffc9c4;background:#fff0ee;color:#d6453a}
+.slot.stamp{animation:stamp .7s cubic-bezier(.2,1.4,.4,1)}
+@keyframes stamp{0%{transform:scale(2.6) rotate(25deg);opacity:0}60%{opacity:1}100%{transform:scale(1) rotate(-8deg)}}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:auto;border-top:2px dashed #e2d7fa;padding-top:18px}
+#sum{font-weight:600}
+#print{background:var(--ink);color:#fff;padding:11px 18px;font-size:14px}
+#print[hidden]{display:none}
+footer{text-align:center;color:var(--mist);font-size:13px;padding:24px 0;line-height:2}
+@media(max-width:880px){main{grid-template-columns:1fr}}
+@media(max-width:460px){.desk,.card{padding:18px}.slots{gap:7px}.ring{width:96px;height:96px}.ring svg{width:96px;height:96px}.actions{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+@media print{body{background:#fff}body::before,header,.desk,footer,#print{display:none}main{display:block}.card{box-shadow:none;transform:none!important}#sky,#win,#fx{display:none}.card,.slot{animation:none!important;translate:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas>
+<div id="win" aria-hidden="true"><svg viewBox="0 0 110 110"><circle cx="55" cy="55" r="48"/><path d="M32 57l16 16 31-34"/></svg><b></b><span></span></div>
+<header>
+  <div><h1><em>🎓</em> <span>نظام تسجيل حضور الطلاب</span></h1><p>اختار المحاضرة واكتب الـ ID، والحضور هيتسجل لوحده</p></div>
+  <div id="clock"><b></b><span></span></div>
+</header>
+<main>
+  <form class="desk" id="form" novalidate>
+    <label for="nid">🪪 الـ ID</label>
+    <div class="field" id="field"><input id="nid" inputmode="numeric" autocomplete="off" placeholder="ادخل الـ ID" autofocus></div>
+    <label class="auto"><input type="checkbox" id="auto" checked> تسجيل تلقائي (اقفله لو عايز تعرض التقرير بس)</label>
+    <fieldset><legend>📅 رقم المحاضرة</legend><div class="lectures" id="lectures"></div></fieldset>
+    <div class="actions">
+      <button id="mark" type="submit">✅ تسجيل الحضور</button>
+      <button id="show" type="button">📊 عرض التقرير</button>
+    </div>
+    <div id="msg" role="status" aria-live="polite"></div>
+  </form>
+  <section class="card" aria-label="كارت حضور الطالب">
+    <div class="top">
+      <div><div id="name">كارت الحضور</div><div id="sid"></div></div>
+      <div class="ring">
+        <svg width="128" height="128" viewBox="0 0 128 128"><circle cx="64" cy="64" r="52" stroke="#eee6ff"/><defs><linearGradient id="grad"><stop stop-color="#00e5ff"/><stop offset=".5" stop-color="#7b2ff7"/><stop offset="1" stop-color="#ff2e93"/></linearGradient></defs><circle id="arc" cx="64" cy="64" r="52" style="opacity:0"/></svg>
+        <div><b id="score">–</b><span>من 20</span></div>
+      </div>
+    </div>
+    <div class="slots" id="slots"></div>
+    <div class="foot"><span id="sum">سجّل حضور طالب أو اعرض تقريره ليظهر الكارت هنا</span><button id="print" type="button" hidden>🖨️ طباعة التقرير</button></div>
+  </section>
+</main>
+<footer>تنفيذ المهندس أحمد يوسف<br>© 2025 Student Attendance System</footer>
+<script>
+const $ = id => document.getElementById(id);
+const nid = $('nid'), msg = $('msg');
+$('lectures').innerHTML = Array.from({length:20},(_,i)=>`<div style="--i:${i}"><input type="radio" name="lec" id="l${i+1}" value="${i+1}"><label for="l${i+1}">${i+1}</label></div>`).join('');
+$('slots').innerHTML = Array.from({length:20},(_,i)=>`<div class="slot" style="--i:${i}"><span>${i+1}<small></small></span></div>`).join('');
+try{const s=localStorage.getItem('lecture'); if(s && $('l'+s)) $('l'+s).checked=true}catch(e){}
+$('lectures').onchange = e => {try{localStorage.setItem('lecture',e.target.value)}catch(_){} nid.focus()};
+
+// تحويل الأرقام العربية إلى إنجليزية
+const clean = v => v.replace(/[٠-٩۰-۹]/g, d => d.charCodeAt(0) & 15).trim();
+
+function tick(){const d=new Date();$('clock').firstChild.textContent=d.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'});$('clock').lastChild.textContent=d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+tick(); setInterval(tick,10000);
+
+function say(type,text){msg.className='';void msg.offsetWidth;msg.className=type;msg.textContent=text;
+  if(type==='bad'){nid.classList.remove('bad-shake');void nid.offsetWidth;nid.classList.add('bad-shake')}}
+let counter=0;
+function countUp(v){const el=$('score'),to=Number(v);cancelAnimationFrame(counter);if(!isFinite(to))return el.textContent=v;
+  const t0=performance.now();(function f(t){const p=Math.min(1,Math.max(0,(t-t0)/900));el.textContent=Math.round(to*p);if(p<1)counter=requestAnimationFrame(f)})(t0)}
+function clearCard(){cancelAnimationFrame(counter);$('name').textContent='كارت الحضور';$('sid').textContent='';$('score').textContent='–';$('arc').style.opacity=0;$('arc').style.strokeDashoffset=327;
+  [...$('slots').children].forEach(s=>{s.className='slot';s.querySelector('small').textContent=''});$('sum').textContent='لا توجد بيانات لعرضها';$('print').hidden=true}
+function draw(s,stamped){
+  const n=s.attended.filter(Boolean).length;
+  $('name').textContent=s.name;$('sid').textContent=s.id;countUp(s.score);
+  $('arc').style.opacity=n?1:0;$('arc').style.strokeDashoffset=327*(1-n/20);
+  [...$('slots').children].forEach((el,i)=>{el.className='slot';void el.offsetWidth;
+    el.className='slot '+(s.attended[i]?'yes':'no')+(stamped===i+1?' stamp':'');
+    el.querySelector('small').textContent=s.attended[i]?'حاضر':'غائب'});
+  $('sum').textContent=`حضر ${n} من 20 محاضرة، وغاب ${20-n}`;$('print').hidden=false;
+}
+
+let busy=false;
+async function call(path,body){
+  if(busy) return null; busy=true; $('mark').disabled=$('show').disabled=true;
+  try{
+    const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+    const data=await r.json();
+    if(!r.ok){say('bad','❌ '+data.error);clearCard();return null}
+    return data;
+  }catch(e){say('bad','❌ البرنامج متوقف. شغّل app.py من جديد ثم حاول.');return null}
+  finally{busy=false;$('mark').disabled=$('show').disabled=false;nid.focus()}
+}
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  const id=clean(nid.value), lec=document.querySelector('[name=lec]:checked')?.value;
+  if(!id) return say('warn','⚠ الرجاء إدخال الـ ID.');
+  if(!lec) return say('warn','⚠ الرجاء اختيار رقم المحاضرة.');
+  const d=await call('/api/mark',{id,lecture:lec}); if(!d) return;
+  draw(d.student, d.already?null:d.lecture);
+  if(d.already) return say('warn',`🟡 الطالب ${d.student.name} مسجل حضور بالفعل في محاضرة ${d.lecture}.`);
+  if(clean(nid.value)===id) nid.value='';
+  celebrate(d.student, d.lecture);
+  say('ok',`✅ تم تسجيل حضور ${d.student.name} | المجموع: ${d.student.score}/20`);
+};
+$('show').onclick = async () => {
+  const id=clean(nid.value);
+  if(!id) return say('warn','⚠ من فضلك أدخل الـ ID أولاً.');
+  const d=await call('/api/report',{id}); if(!d) return;
+  msg.className=''; draw(d.student);
+  if(innerWidth<881) document.querySelector('.card').scrollIntoView({behavior:'smooth'});
+};
+$('print').onclick = () => print();
+
+// ===== التسجيل التلقائي =====
+let timer, seq=0;
+const lecture = () => document.querySelector('[name=lec]:checked')?.value;
+function watch(delay=250){
+  clearTimeout(timer); const my=++seq; $('field').classList.remove('checking');
+  if(!$('auto').checked || !clean(nid.value)) return;
+  $('field').classList.add('checking');
+  timer=setTimeout(async()=>{
+    const id=clean(nid.value);
+    if(busy) return watch();
+    try{
+      const r=await fetch('/api/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id})});
+      const c=await r.json();
+      if(my!==seq) return;
+      if(!r.ok) return say('bad','❌ '+c.error);
+      if(!c.found) return $('field').classList.remove('checking');
+      // لو فيه ID أطول بنفس البداية، استنى لحد ما الكتابة تقف
+      timer=setTimeout(()=>{ if(my!==seq) return; if(busy) return watch(); $('field').classList.remove('checking'); $('form').requestSubmit() }, c.longer?1500:0);
+    }catch(e){say('bad','❌ البرنامج متوقف. شغّل app.py من جديد ثم حاول.')}
+  },delay);
+}
+nid.oninput = () => watch();
+$('auto').onchange = () => {watch(); nid.focus()};
+$('lectures').addEventListener('change',()=>watch());
+$('form').addEventListener('submit',()=>{clearTimeout(timer);seq++;$('field').classList.remove('checking')});
+$('show').addEventListener('click',()=>{clearTimeout(timer);seq++;$('field').classList.remove('checking')});
+
+// ===== المؤثرات =====
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const sky=$('sky'), fx=$('fx'), sc=sky.getContext('2d'), fc=fx.getContext('2d');
+function size(){for(const c of [sky,fx]){c.width=innerWidth;c.height=innerHeight}}
+size(); addEventListener('resize',size);
+const dots=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)/2500,vy:(Math.random()-.5)/2500}));
+let mx=-999,my_=-999, bits=[], raining=false;
+function stars(){
+  sc.clearRect(0,0,sky.width,sky.height);
+  const p=dots.map(d=>{d.x=(d.x+d.vx+1)%1;d.y=(d.y+d.vy+1)%1;return [d.x*sky.width,d.y*sky.height]});
+  p.push([mx,my_]);
+  p.forEach((a,i)=>{for(let j=i+1;j<p.length;j++){const k=Math.hypot(a[0]-p[j][0],a[1]-p[j][1]);
+    if(k<130){sc.strokeStyle=`rgba(160,225,255,${(1-k/130)*.45})`;sc.beginPath();sc.moveTo(...a);sc.lineTo(...p[j]);sc.stroke()}}
+    sc.fillStyle='#fff9';sc.beginPath();sc.arc(a[0],a[1],1.8,0,7);sc.fill()});
+  if(!calm) requestAnimationFrame(stars);
+}
+stars();
+function rain(){
+  fc.clearRect(0,0,fx.width,fx.height);
+  bits=bits.filter(b=>b.y<fx.height+20);
+  for(const b of bits){b.vy+=.28;b.vx*=.98;b.x+=b.vx;b.y+=b.vy;b.r+=b.s;fc.save();fc.translate(b.x,b.y);fc.rotate(b.r);fc.fillStyle=b.c;fc.fillRect(-5,-3,10,6);fc.restore()}
+  raining=bits.length>0; if(raining) requestAnimationFrame(rain);
+}
+function boom(){
+  const colors=['#ff2e93','#00e5ff','#ffd23f','#00d68f','#7b2ff7','#fff'];
+  for(let i=0;i<160;i++){const a=Math.random()*6.28,v=4+Math.random()*13;
+    bits.push({x:fx.width/2,y:fx.height/2,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,r:a,s:(Math.random()-.5)/3,c:colors[i%6]})}
+  if(!raining){raining=true;rain()}
+}
+let audio, hide;
+function beep(){try{audio ||= new AudioContext();[660,880,1320].forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.09;
+  o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.25)})}catch(e){}}
+function celebrate(s,lec){
+  const w=$('win'); w.querySelector('b').textContent=s.name; w.querySelector('span').textContent=`تم تسجيل محاضرة ${lec} | المجموع ${s.score}/20`;
+  w.className=''; void w.offsetWidth; w.className='go'; clearTimeout(hide); hide=setTimeout(()=>w.className='',1900); beep();
+  if(calm) return; boom();
+  const r=document.createElement('div');r.className='ripple';document.body.append(r);setTimeout(()=>r.remove(),1100);
+}
+const card=document.querySelector('.card');
+addEventListener('pointermove',e=>{mx=e.clientX;my_=e.clientY});
+card.addEventListener('pointermove',e=>{if(calm||innerWidth<881)return;const r=card.getBoundingClientRect();
+  card.style.transform=`perspective(1100px) rotateY(${((e.clientX-r.left)/r.width-.5)*7}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*7}deg)`});
+card.addEventListener('pointerleave',()=>card.style.transform='');
+</script>
+</body>
+</html>
