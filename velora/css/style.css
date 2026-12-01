@@ -1,0 +1,87 @@
+:root{--plum:#2b0f1e;--plum2:#4a1730;--cherry:#8c1d45;--rose:#b02a5c;--blush:#f4e6ea;--brass:#c6a15b;--paper:#fdfbfc;--ink:#24151c;--mute:#6f5d65;--line:#e8d6dc;--gut:clamp(16px,5vw,56px)}
+*{box-sizing:border-box}[hidden]{display:none!important}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 "IBM Plex Sans Arabic",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"El Messiri","IBM Plex Sans Arabic",serif;line-height:1.3;margin:0 0 .4em}h2{font-size:clamp(1.7rem,3.4vw,2.5rem)}h3{font-size:1.15rem}
+p{margin:0 0 1em}a{color:inherit}img{max-width:100%}:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.skip{position:absolute;top:-99px}.skip:focus{top:8px;z-index:99;background:#fff;padding:8px}
+.wrap{width:min(1200px,calc(100% - 2 * var(--gut)));margin-inline:auto}.narrow{max-width:820px}
+.sec{padding:clamp(48px,8vw,96px) 0}.soft{background:var(--blush)}.dark{background:var(--plum);color:#fff}
+.notice{background:#fff3cd;color:#553f00;padding:10px var(--gut);margin:0;text-align:center}
+
+/* الهيدر */
+.top{position:sticky;top:0;z-index:20;background:rgba(43,15,30,.97);color:#fff;border-bottom:1px solid #ffffff1a}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;min-height:70px}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--brass);font:500 1.7rem/1 "Bodoni Moda",Didot,serif;letter-spacing:.05em}.logo img{display:block;width:38px;height:38px}
+.top nav{display:flex;gap:22px;align-items:center}.top nav a,.actions a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}.top nav a:hover{border-color:var(--brass)}
+.top nav .hot{color:var(--brass);display:inline-flex;gap:6px;align-items:center}
+#offerDot{font-style:normal;background:var(--cherry);color:#fff;border-radius:99px;min-width:22px;height:22px;display:inline-grid;place-items:center;font-size:.78rem;line-height:1;padding:0 6px}
+.actions{margin-inline-start:auto;display:flex;align-items:center;gap:6px 14px}
+.actions button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:4px 2px}.actions .cartbtn{border:1px solid var(--brass);border-radius:99px;padding:2px 16px}
+
+/* أزرار */
+.btn,button.btn{display:inline-block;background:var(--cherry);color:#fff;border:1px solid var(--cherry);border-radius:99px;padding:10px 26px;font:inherit;font-weight:500;text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--rose)}.btn.ghost{background:transparent;color:inherit;border-color:currentColor}.btn.ghost:hover{background:#0000000d}
+.btn.small{padding:3px 16px;font-size:.92rem}.btn:disabled{opacity:.45;cursor:default}.cta{display:flex;flex-wrap:wrap;gap:12px}
+
+/* الهيرو */
+.hero{background:radial-gradient(110% 100% at 88% 0,var(--plum2) 0,var(--plum) 62%);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,6vw,80px);align-items:end;min-height:min(660px,88vh)}
+.hero-text{padding:clamp(40px,8vw,96px) 0;align-self:center}.hero h1{font-size:clamp(2.6rem,5.8vw,5rem);margin-bottom:.3em}.hero p{max-width:30em;font-size:1.1rem;color:#f0dfe5}
+.pill{display:inline-flex;flex-wrap:wrap;gap:4px 8px;border:1px solid var(--brass);color:var(--brass);border-radius:99px;padding:3px 16px;text-decoration:none;font-size:.95rem;margin-bottom:20px}
+.pill:hover{background:#c6a15b22}.pill span{font-variant-numeric:tabular-nums}
+.hero-img{position:relative;width:100%;max-width:460px;justify-self:center;aspect-ratio:4/5;margin-top:48px;background:linear-gradient(160deg,var(--cherry),#4a1730);border-radius:999px 999px 0 0}
+.hero-img::after{content:"";position:absolute;inset:-14px -14px 0;border:1px solid #c6a15b66;border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.stats{display:flex;gap:40px;margin:44px 0 0;border-top:1px solid #ffffff33;padding-top:20px}.stats div{display:flex;flex-direction:column-reverse}.stats dd{margin:0;font:500 2.1rem/1.2 "Bodoni Moda",serif;color:var(--brass)}.stats dt{color:#dcc9d1;font-size:.95rem}
+.marquee{overflow:hidden;background:var(--blush);padding:14px 0;white-space:nowrap;direction:ltr}
+.marquee div{display:inline-flex;gap:56px;padding-inline:28px;animation:slide 32s linear infinite;font:500 1.2rem "El Messiri",serif;color:var(--cherry)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* العناوين والكروت */
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:8px}.head p{margin:0;color:var(--mute)}.more{color:var(--cherry);font-weight:500}.page{font-size:clamp(2rem,4vw,2.8rem)}
+.offers-sec{background:linear-gradient(180deg,#fbeef2,var(--paper))}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.chips button{border:1px solid #d9c3cb;background:none;color:inherit;border-radius:99px;padding:4px 18px;font:inherit;cursor:pointer}.chips button:hover{border-color:var(--plum)}.chips button.on{background:var(--plum);color:#fff;border-color:var(--plum)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:40px 22px;margin-top:20px}
+.card{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.pic{position:relative;display:block;width:100%;aspect-ratio:4/5;background:var(--blush);border:0;padding:0;border-radius:160px 160px 8px 8px;overflow:hidden;cursor:pointer;color:var(--mute);font:inherit}
+.pic img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.card:hover .pic img{transform:scale(1.04)}
+.has-offer .pic{box-shadow:0 0 0 2px var(--brass)}
+.badge{position:absolute;bottom:12px;inset-inline-start:12px;background:var(--cherry);color:#fff;padding:1px 12px;border-radius:99px;font-size:.88rem}.badge.soon{background:var(--plum)}
+.card h3{margin:8px 0 0}.meta{color:var(--mute);font-size:.92rem}
+.price{display:flex;align-items:baseline;gap:10px}.price b{color:var(--cherry);font-size:1.2rem}.price s{color:var(--mute);font-size:.95rem}
+.timer{display:inline-flex;background:#fbeef2;color:var(--cherry);border-radius:99px;padding:0 12px;font-size:.88rem;font-variant-numeric:tabular-nums}
+.card .btn{margin-top:6px}
+.empty{grid-column:1/-1;text-align:center;padding:48px 16px;border:1px dashed #d9c3cb;border-radius:14px;color:var(--mute);background:#fff}
+.page-hero{background:radial-gradient(110% 120% at 10% 0,var(--plum2) 0,var(--plum) 65%);color:#fff;padding:clamp(40px,7vw,80px) 0}.page-hero h1{font-size:clamp(2.2rem,5vw,3.8rem);margin-bottom:.2em}.page-hero p{margin:0;color:#ecd9e0;font-size:1.1rem}.page-hero b{color:var(--brass);font-variant-numeric:tabular-nums}
+
+/* الخطوات والمقاس والأسئلة */
+.steps{counter-reset:s;list-style:none;padding:0;margin:32px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:36px}
+.steps li{counter-increment:s;border-top:2px solid var(--brass);padding-top:16px}.steps li::before{content:counter(s);display:block;font:500 2.8rem/1 "Bodoni Moda",serif;color:var(--cherry);margin-bottom:10px}.steps p{margin:0}
+.dark p{color:#ecd9e0}.finder{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;margin:28px 0;align-items:center}
+fieldset{border:1px solid #ffffff44;border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}legend{padding:0 8px}
+output{display:block;font-size:1.4rem;font-family:"El Messiri",serif}output a{display:block;color:var(--brass);font:400 1rem "IBM Plex Sans Arabic",sans-serif}
+.dark small{color:#cdb8c1}
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}summary::after{content:"+";color:var(--cherry);font-size:1.5rem;line-height:1}details[open] summary::after{content:"−"}details p{margin:10px 0 0;color:var(--mute)}
+
+/* الفوتر */
+footer{background:var(--plum);color:#fff;padding:48px 0}.foot{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}.foot p{margin:10px 0 0;color:#dcc9d1}.foot nav{display:flex;flex-direction:column;gap:6px}.foot a{text-decoration:none}.foot a:hover{color:var(--brass)}.foot small{grid-column:1/-1;border-top:1px solid #ffffff22;padding-top:16px;color:#cdb8c1}
+
+/* النوافذ والنماذج */
+dialog{border:0;border-radius:18px;padding:48px 26px 26px;width:min(580px,94vw);max-height:90vh;color:var(--ink);background:var(--paper)}dialog::backdrop{background:#1a0812b3}
+.close{position:absolute;top:8px;inset-inline-end:14px;border:0;background:none;font-size:1.9rem;cursor:pointer;color:var(--ink)}
+form,.filters{display:grid;gap:12px}.filters{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}label{display:grid;gap:4px;font-weight:500}.finder label,label.check{display:flex;gap:8px;align-items:center}
+input:not([type=checkbox]),select,textarea{font:inherit;padding:9px 12px;border:1px solid #cdb8c0;border-radius:10px;width:100%;background:#fff;color:var(--ink)}
+.row{display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid #ecdde2;padding:12px 0;flex-wrap:wrap}.row img{width:56px;height:68px;object-fit:cover;border-radius:8px}.grow{flex:1;min-width:170px}
+.row small{color:var(--mute)}.st{display:inline-block;border-radius:99px;padding:0 10px;font-size:.8rem;background:#eee;color:#444}.st-on{background:#dff3e4;color:#14612c}.st-soon{background:#fff0c9;color:#6b4a00}.st-done{background:#ececec;color:#555}.st-off{background:#fbe0e0;color:#8a1c1c}
+.gallery{display:flex;gap:8px;overflow-x:auto}.gallery img{height:320px;border-radius:10px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap}.thumbs figure{margin:0;text-align:center}.thumbs img{width:72px;height:90px;object-fit:cover}
+#pctOut{font-size:1rem;color:var(--cherry);font-family:inherit;min-height:1.5em}
+#toast{position:fixed;bottom:20px;inset-inline:0;margin:auto;width:fit-content;max-width:90vw;background:var(--ink);color:#fff;padding:10px 20px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:99}#toast.show{opacity:1}dialog #toast{position:sticky}
+
+@media(max-width:820px){
+  .hero .wrap{grid-template-columns:1fr}.hero-img{max-width:380px;margin-top:8px}.hero-text{padding-bottom:24px}.stats{gap:24px}
+  .top .wrap{min-height:60px;gap:0 12px}.logo{font-size:1.35rem}.logo img{width:32px;height:32px}.actions{gap:4px 8px;font-size:.9rem}.actions .cartbtn{padding:0 12px}
+  .top nav{order:3;width:100%;overflow-x:auto;white-space:nowrap;gap:20px;padding-bottom:6px;scrollbar-width:none}
+  fieldset{grid-template-columns:1fr}.foot{grid-template-columns:1fr}.head{align-items:start}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b0f1e">
+<meta name="description" content="Velora: شنط حريمي مختارة، اطلبيها أونلاين وادفعي عند الاستلام.">
+<title>Velora | شنط حريمي</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500&family=El+Messiri:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطّي للمحتوى</a>
+<div id="notice" class="notice" hidden></div>
+<header class="top"><div class="wrap">
+<a class="logo" href="index.html" aria-label="Velora، الرئيسية"><img src="img/logo.svg" alt="" width="38" height="38"><span dir="ltr">Velora</span></a>
+<nav aria-label="التنقل"><a href="index.html">الرئيسية</a><a href="shop.html">كل الشنط</a><a href="offers.html" class="hot">العروض<i id="offerDot" hidden></i></a><a href="index.html#how">إزاي تطلبي</a><a href="index.html#finder">مقاسك</a><a href="index.html#faq">أسئلة</a></nav>
+<div class="actions"><a href="admin.html" id="adminLink" hidden>لوحة الإدارة</a><button data-open="orders">طلباتي</button><button data-open="account" id="accBtn">تسجيل الدخول</button><button class="cartbtn" data-open="cart">السلة <b id="cartCount">0</b></button></div>
+</div></header>
+<main id="main">
+<div class="hero"><div class="wrap">
+<div class="hero-text">
+<a class="pill" id="heroOffer" href="offers.html" hidden>عروض شغالة دلوقتي، أقربها ينتهي بعد <span id="heroTimer"></span></a>
+<h1>شنطتك بتقول عنك كتير.</h1>
+<p>شنط حريمي للشغل والخروج والسهرة. اختاري اللي شبهك، واطلبيها لحد باب البيت.</p>
+<p class="cta"><a class="btn" href="shop.html">تسوّقي الشنط</a> <a class="btn ghost" href="#finder">اعرفي مقاسك</a></p>
+<dl class="stats"><div><dt>شنطة متاحة</dt><dd id="sCount">0</dd></div><div><dt>أعلى خصم</dt><dd id="sOff">—</dd></div><div><dt>تصنيف</dt><dd id="sCats">0</dd></div></dl>
+</div>
+<div class="hero-img"><img id="heroImg" alt="سيدة شايلة شنطة جلد أبيض وبني" src="https://images.unsplash.com/photo-1521316839910-80fb08ee95d6?auto=format&fit=crop&w=1100&q=80" onerror="this.hidden=true"></div>
+</div></div>
+<div class="marquee" id="marquee" hidden><div></div></div>
+<section class="sec offers-sec" id="offersSec" hidden><div class="wrap">
+<div class="head"><div><h2>عروض لفترة محدودة</h2><p>الأسعار دي بتنتهي مع العدّاد.</p></div><a class="more" href="offers.html">كل العروض</a></div>
+<div class="grid" id="offerGrid"></div></div></section>
+<section class="sec" id="products"><div class="wrap">
+<div class="head"><div><h2>وصل حديثًا</h2><p>أحدث الشنط اللي نزلت في المتجر.</p></div><a class="more" href="shop.html">كل الشنط</a></div>
+<div class="chips" id="chips"></div><div class="grid" id="grid"><p class="empty">بنحمّل الشنط…</p></div></div></section>
+<section class="sec soft" id="how"><div class="wrap"><h2>من اختيارك لإيدك في تلات خطوات</h2><ol class="steps">
+<li><h3>اختاري</h3><p>قلّبي في التصنيفات، وشوفي الصور واللون والمقاس والسعر.</p></li>
+<li><h3>أكّدي الطلب</h3><p>ضيفي للسلة وأكّدي. الكمية بتتحجز لك فورًا، وتقدري تلغي طالما التجهيز ما بدأش.</p></li>
+<li><h3>استلمي وادفعي</h3><p>توصيل لعنوانك أو استلام بنفسك. الدفع كاش عند الاستلام، وبعدها قيّمي طلبك.</p></li></ol></div></section>
+<section class="sec dark" id="finder"><div class="wrap"><h2>الشنطة دي تساع حاجتي؟</h2><p>علّمي على اللي بتشيليه، وهنقولك المقاس المناسب.</p>
+<div class="finder"><fieldset><legend>في شنطتي عادةً</legend>
+<label><input type="checkbox" value="1"> موبايل</label><label><input type="checkbox" value="1"> محفظة ومفاتيح</label><label><input type="checkbox" value="2"> شنطة مكياج</label><label><input type="checkbox" value="2"> زجاجة مياه</label><label><input type="checkbox" value="2"> تابلت أو كشكول</label><label><input type="checkbox" value="6"> لابتوب</label></fieldset>
+<output id="fit" aria-live="polite">اختاري حاجة من القايمة.</output></div>
+<small>ده ترشيح تقريبي. راجعي وصف الشنطة ومقاساتها قبل الطلب، خصوصًا مع اللابتوب.</small></div></section>
+<section class="sec" id="faq"><div class="wrap narrow"><h2>أسئلة شائعة</h2>
+<details><summary>بدفع إزاي؟</summary><p>دلوقتي الدفع كاش عند الاستلام.</p></details>
+<details><summary>ينفع ألغي الطلب؟</summary><p>أيوه، من «طلباتي» طالما التجهيز لسه ما بدأش.</p></details>
+<details><summary>لازم أعمل حساب؟</summary><p>تقدري تتصفحي وتملي السلة من غير حساب، وبتسجلي دخولك وقت تأكيد الطلب.</p></details>
+<details><summary>إيه اللي يحصل لو العرض خلص وأنا في السلة؟</summary><p>الطلب بيتحسب بالسعر الجاري وقت التأكيد. لو العرض خلص، هتشوفي السعر العادي في السلة.</p></details>
+<details><summary>مصاريف التوصيل كام؟</summary><p>بتظهر لك في السلة قبل ما تأكدي الطلب.</p></details></div></section>
+</main>
+<footer><div class="wrap foot">
+<div><a class="logo" href="index.html" aria-label="Velora"><img src="img/logo.svg" alt="" width="38" height="38"><span dir="ltr">Velora</span></a><p>شنط حريمي، مختارة بعناية.</p></div>
+<nav aria-label="روابط"><a href="shop.html">كل الشنط</a><a href="offers.html">العروض</a><a href="index.html#faq">أسئلة شائعة</a><a id="waLink" hidden target="_blank" rel="noopener">كلّمينا واتساب</a></nav>
+<small>© Velora</small></div></footer>
+<dialog id="modal"><button class="close" aria-label="إغلاق">×</button><div id="modalBody"></div></dialog>
+<div id="toast" role="status"></div>
+<noscript><p class="notice">الموقع محتاج JavaScript عشان يعرض المنتجات.</p></noscript>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+<script src="js/home.js"></script>
+</body></html>
